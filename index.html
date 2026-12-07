@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knochenbrüche und Gelenkverletzungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klar, ruhig, schülernah – wie eine gute Arbeitsheft-Doppelseite
+   IDEA: der Röntgen-Leuchtkasten: jede Abbildung ist ein Röntgenfilm
+   PICTURE: eigene Röntgen-Zeichnungen der Brüche und Gelenke, groß und beschriftbar
+   COLOUR and TYPE: Filmschwarz, Knochenweiß, Signalorange für die Verletzung; Barlow Condensed + Atkinson Hyperlegible
+   LAYOUT: Stationen untereinander, Aufgaben direkt an den Bildern, Merksatz als Heftseite am Ende jeder Station */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1317);--ink:light-dark(#14202a,#e7edf1);--mute:light-dark(#52606b,#9aa8b2);--line:light-dark(#d6dde2,#27323a);--card:light-dark(#f5f7f8,#151c21);--film:#0c1821;--bone:#e2f1fb;--acc:light-dark(#d4441c,#ff7a4d);--ok:light-dark(#1d7447,#5fd39a);--bad:light-dark(#bf3427,#ff8b7c);--okbg:light-dark(#e3f4ea,#163223);--badbg:light-dark(#fbe6e3,#3a1c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,46px);font-weight:700}h3{font-size:24px;font-weight:600}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- gemeinsame Zeichnungsteile -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9e2f2"/><stop offset=".35" stop-color="#f4fbff"/><stop offset=".7" stop-color="#d6ebf8"/><stop offset="1" stop-color="#8fb4cc"/></linearGradient>
+  <linearGradient id="gSoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3142" stop-opacity="0"/><stop offset=".25" stop-color="#22405a"/><stop offset=".75" stop-color="#22405a"/><stop offset="1" stop-color="#1a3142" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gSwell"><stop offset="0" stop-color="#ff5a36" stop-opacity=".55"/><stop offset=".6" stop-color="#ff5a36" stop-opacity=".22"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></radialGradient>
+  <!-- Röhrenknochen (Schaft) -->
+  <g id="shaft"><rect x="-20" y="82" width="360" height="36" rx="6" fill="url(#gBone)"/><rect x="-20" y="93" width="360" height="14" fill="#9cc0d6" opacity=".45"/></g>
+  <!-- Weichteile -->
+  <g id="soft"><rect x="-20" y="34" width="360" height="132" fill="url(#gSoft)"/><path d="M-20 60 C80 50 220 70 340 56M-20 142 C90 152 230 132 340 146" stroke="#3b6380" stroke-width="2" fill="none" opacity=".6"/></g>
+  <!-- Gelenk: Knochen mit Gelenkkopf -->
+  <g id="jHead"><rect x="-20" y="84" width="170" height="32" rx="4" fill="url(#gBone)"/><circle cx="160" cy="100" r="32" fill="url(#gBone)"/><path d="M170.6 70.9 A31 31 0 0 1 170.6 129.1" stroke="#6fc3ee" stroke-width="5" fill="none"/></g>
+  <!-- Gelenk: Knochen mit Gelenkpfanne -->
+  <g id="jSock"><path d="M175 67 L340 67 L340 133 L175 133 A36 36 0 0 0 175 67 Z" fill="url(#gBone)"/><path d="M176 66.6 A37 37 0 0 1 176 133.4" stroke="#6fc3ee" stroke-width="4" fill="none"/></g>
+  <!-- Gelenkkapsel -->
+  <ellipse id="capsule" cx="166" cy="100" rx="64" ry="52" fill="#f5e6d2" fill-opacity=".06" stroke="#d8c3a8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <!-- Band oben/unten -->
+  <g id="ligT"><path d="M118 84 L214 67" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/><path d="M120 82 L212 65M120 86 L212 69" stroke="#ffd48a" stroke-width="1" opacity=".7"/></g>
+  <g id="ligB"><path d="M118 116 L214 133" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/><path d="M120 114 L212 131M120 118 L212 135" stroke="#ffd48a" stroke-width="1" opacity=".7"/></g>
+  <clipPath id="cL"><polygon points="-30,0 158,0 161,90 155,99 163,108 157,200 -30,200"/></clipPath>
+  <clipPath id="cR"><polygon points="158,0 350,0 350,200 157,200 163,108 155,99 161,90"/></clipPath>
+ </defs>
+</svg>
+
+<style>
+.hero{background:var(--film);color:#eaf4fb;padding:0;position:relative;overflow:hidden}
+.hero .fig{position:relative;height:clamp(150px,22vw,250px)}
+.hero svg.big{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{padding:4px max(5vw,16px) clamp(22px,3vw,40px)}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:700}
+.hero p{margin:.5em 0 0;color:#b9d2e2;max-width:60ch}
+.scan{animation:scan 3.2s ease-in-out 1 forwards}@keyframes scan{from{transform:translateX(-200px)}to{transform:translateX(1400px)}}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.nav{display:flex;flex-wrap:wrap;gap:6px}.nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+.nav a:hover{border-color:var(--acc)}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.meter{width:140px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+</style>
+<header class="hero">
+ <div class="fig">
+  <svg class="big" viewBox="0 70 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <rect width="1200" height="360" fill="#0c1821"/>
+   <path d="M-20 70 C300 40 600 90 1220 60 L1220 300 C700 330 300 280 -20 310Z" fill="#1b3448"/>
+   <g transform="translate(0,-8)">
+    <rect x="-20" y="150" width="560" height="56" rx="10" fill="url(#gBone)"/><rect x="-20" y="168" width="560" height="20" fill="#9cc0d6" opacity=".4"/>
+    <circle cx="560" cy="160" r="40" fill="url(#gBone)"/><circle cx="560" cy="204" r="40" fill="url(#gBone)"/>
+    <path d="M610 130 L1220 145 L1220 215 L610 228 Q598 180 610 130Z" fill="url(#gBone)"/>
+    <path d="M604 140 Q594 180 604 220" stroke="#6fc3ee" stroke-width="6" fill="none"/>
+    <path d="M590 196 L648 212" stroke="#e8a13a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M880 140 l8 18 -10 12 12 14 -8 22" stroke="#0c1821" stroke-width="5" fill="none"/>
+    <circle cx="884" cy="178" r="70" fill="url(#gSwell)"/>
+   </g>
+   <rect class="scan" x="0" y="0" width="160" height="360" fill="#bfe6ff" opacity=".07"/>
+  </svg>
+ </div>
+ <div class="t">
+   <h1>Knochenbrüche und Gelenkverletzungen</h1>
+   <p>Biologie Klasse 7 · Bewegungsapparat · Bearbeite die Stationen A bis C. Nach jeder Station erscheint ein Merksatz für dein Heft.</p>
+ </div>
+</header>
+<div class="top">
+ <nav class="nav scroll" aria-label="Stationen"><a href="#ziele">Ziele</a><a href="#station-a">A Knochenbrüche</a><a href="#station-b">B Gelenke</a><a href="#station-c">C Erste Hilfe</a><a href="#abschluss">Abschluss</a></nav>
+ <div class="prog"><span id="progTxt">0 von 7 Aufgaben</span><div class="meter" aria-hidden="true"><i id="progBar"></i></div></div>
+</div>
+
+<style>
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px;align-items:start}
+.goals ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.goals li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card)}
+.goals li b{flex:none;font-family:"Barlow Condensed";font-size:18px;color:var(--acc);width:2.2em}
+.name{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.name input{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:min(100%,280px)}
+details.lk{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mute)}
+details.lk summary{cursor:pointer;color:var(--ink);font-weight:700}
+.normal{background:var(--film);border-radius:14px;overflow:hidden}
+.normal svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 0}
+</style>
+<section class="band" id="ziele"><div class="wrap goals">
+ <div>
+  <h2>Das lernst du hier</h2>
+  <ul>
+   <li><b>Z1</b><span>Ich kann den Bau eines Gelenks beschreiben und zeigen, welche Teile bei einer Verletzung beschädigt werden.</span></li>
+   <li><b>Z2</b><span>Ich kann glatten Bruch, Splitterbruch und Trümmerbruch unterscheiden.</span></li>
+   <li><b>Z3</b><span>Ich kann beschreiben, wie ein gebrochener Knochen wieder heilt.</span></li>
+   <li><b>Z4</b><span>Ich kann Verstauchung, Verrenkung, Bänderriss und Meniskusriss benennen und beschreiben.</span></li>
+   <li><b>Z5</b><span>Ich kann Erste-Hilfe-Maßnahmen (PECH-Regel) nennen und begründen und weiß, wie man Verletzungen vorbeugt.</span></li>
+  </ul>
+  <div class="name"><label for="sname">Dein Name:</label><input id="sname" autocomplete="off" placeholder="Vorname, Klasse"></div>
+  <details class="lk"><summary>Für Lehrkräfte: Bildungsplan-Bezug</summary>
+   <p>Bildungsplan 2016 BW, Sek I Biologie, 3.2.2.1 Körperbau und Bewegung: (1) Bau und Funktion des Skeletts beschreiben und anhand von Modellen erläutern (z. B. Gelenke); (3) Zusammenwirken von Muskulatur, Knochen und Gelenken. Der Einleitungstext nennt ausdrücklich die „Vermeidung von Verletzungen“; Leitperspektive PG – Sicherheit und Unfallschutz. Knochenbrüche und Gelenkverletzungen sind kein eigener Standard, sondern Anwendung von (1).</p>
+   <p>Prozessbezogen: Kommunikation (Abbildungen auswerten, Fachbegriffe verwenden), Bewertung (Handeln bei Verletzungen begründen). Die Abbildungen sind eigene Zeichnungen und ersetzen die Bilder der GIDA-Arbeitsblätter 9 und 10; die Aufgabenstellungen entsprechen den Blättern.</p>
+   <p>Antworten werden nur im Browser dieses Geräts gespeichert. Mit „Antworten kopieren“ am Ende können sie z. B. in Teams abgegeben werden.</p>
+  </details>
+ </div>
+ <figure style="margin:0">
+  <div class="normal">
+   <svg viewBox="0 0 420 250" role="img" aria-label="Schema eines gesunden Gelenks mit Beschriftung">
+    <g transform="translate(45,25)">
+     <use href="#soft"/><use href="#capsule"/><use href="#ligT"/><use href="#ligB"/><use href="#jHead"/><use href="#jSock"/>
+    </g>
+    <g font-family="Atkinson Hyperlegible,sans-serif" font-size="13" fill="#e2f1fb">
+     <path d="M168 125 L120 210" stroke="#e2f1fb" stroke-width="1"/><text x="20" y="226">Gelenkkopf</text>
+     <path d="M270 125 L320 215" stroke="#e2f1fb" stroke-width="1"/><text x="270" y="232">Gelenkpfanne</text>
+     <path d="M218 98 L215 18" stroke="#e2f1fb" stroke-width="1"/><text x="160" y="14">Gelenkknorpel</text>
+     <path d="M176 92 L80 40" stroke="#e2f1fb" stroke-width="1"/><text x="14" y="34">Band</text>
+     <path d="M262 82 L330 34" stroke="#e2f1fb" stroke-width="1"/><text x="300" y="28">Gelenkkapsel</text>
+     <path d="M214 125 L230 190" stroke="#e2f1fb" stroke-width="1"/><text x="196" y="206">Gelenkspalt</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption class="cap">Zur Erinnerung: So ist ein gesundes Gelenk gebaut. Der Gelenkspalt ist mit Gelenkschmiere gefüllt.</figcaption>
+ </figure>
+</div></section>
+
+<style>
+.station{border-top:1px solid var(--line)}
+.shead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:6px}
+.tag{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:#fff;background:var(--acc);border-radius:8px;padding:2px 10px}
+.task{margin-top:30px;padding-top:4px}
+.task .q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.task .q h3{font-size:22px}
+.done-badge{font-size:14px;font-weight:700;color:var(--ok);display:none}.task.done .done-badge{display:inline}
+.hint{color:var(--mute);font-size:15px;margin:4px 0 0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:12px;border:1px dashed var(--line);border-radius:12px;min-height:66px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);font-weight:700;font-size:16px}
+.chip.sel{background:var(--ink);color:var(--bg)}
+.panels{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.panel{display:flex;flex-direction:column;gap:10px}
+.film{background:var(--film);border-radius:14px;overflow:hidden;position:relative}
+.film svg{display:block;width:100%;height:auto}
+.film .no{position:absolute;left:8px;top:8px;color:#d7ebf7;background:rgba(12,24,33,.8);border-radius:6px;padding:1px 8px;font:700 15px "Barlow Condensed",sans-serif}
+.slot{min-height:48px;width:100%;border-radius:10px;border:2px dashed var(--mute);background:var(--card);font-weight:700;font-size:16px;padding:8px 12px;text-align:left}
+.slot.filled{border-style:solid;border-color:var(--ink)}
+.slot.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.slot.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+textarea{width:100%;min-height:110px;font-size:16px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.fb{font-weight:700;font-size:16px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.sol{display:none;margin-top:10px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--okbg);border-radius:0 10px 10px 0;font-size:16px}
+.sol.show{display:block}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:16px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.order{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:2px solid transparent}
+.order li::before{counter-increment:o;content:counter(o);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.order li span{flex:1}.order li.ok{border-color:var(--ok)}.order li.bad{border-color:var(--bad)}
+.mv{flex:none;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px}
+.stm{display:grid;gap:10px;margin-top:14px}
+.stm>div{padding:12px;border-radius:12px;background:var(--card);border:2px solid transparent}
+.stm>div.ok{border-color:var(--ok)}.stm>div.bad{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:15px}
+.opt.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+
+<section class="band station" id="station-a"><div class="wrap">
+ <div class="shead"><span class="tag">Station A</span><h2>Knochenbrüche</h2></div>
+ <p class="hint" style="max-width:70ch">Arbeitsblatt 9. Die drei Röntgenbilder zeigen einen Unterarmknochen von der Seite. Die Haut ist bei allen drei Brüchen unverletzt.</p>
+
+ <div class="task" id="tA1">
+  <div class="q"><h3>A1 · Benenne die Brüche</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Tippe einen Begriff an und dann das Feld unter dem passenden Bild. Ein Begriff bleibt übrig.</p>
+  <div class="bank" data-bank="A1"></div>
+  <div class="panels">
+   <div class="panel">
+    <div class="film"><span class="no">Bild 1</span>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Röntgenbild 1"><use href="#soft"/><use href="#shaft"/><path d="M161 82 L161 90 L155 99 L163 108 L157 118" stroke="#0c1821" stroke-width="3" fill="none"/></svg></div>
+    <button class="slot" data-slot="A1:0">Begriff hier einsetzen</button>
+   </div>
+   <div class="panel">
+    <div class="film"><span class="no">Bild 2</span>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Röntgenbild 2"><use href="#soft"/>
+      <g clip-path="url(#cL)" transform="translate(-4,0)"><use href="#shaft"/></g><g clip-path="url(#cR)" transform="translate(4,0)"><use href="#shaft"/></g>
+      <g fill="#e6f4fd" stroke="#8fb4cc" stroke-width="1"><polygon points="152,70 160,64 163,74"/><polygon points="166,66 175,60 172,72"/><polygon points="146,128 156,124 151,136"/><polygon points="164,126 173,131 166,137"/><polygon points="157,92 162,96 158,101"/><polygon points="141,74 147,70 148,78"/><polygon points="176,124 183,120 181,129"/></g>
+     </svg></div>
+    <button class="slot" data-slot="A1:1">Begriff hier einsetzen</button>
+   </div>
+   <div class="panel">
+    <div class="film"><span class="no">Bild 3</span>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Röntgenbild 3"><use href="#soft"/>
+      <g transform="translate(-6,10) rotate(-10 150 100)"><g clip-path="url(#cL)"><use href="#shaft"/></g></g>
+      <g transform="translate(8,-12) rotate(13 170 100)"><g clip-path="url(#cR)"><use href="#shaft"/></g></g>
+      <g fill="#e6f4fd" stroke="#8fb4cc" stroke-width="1"><polygon points="150,58 160,50 162,63"/><polygon points="170,54 182,58 172,66"/><polygon points="140,132 152,128 147,142"/><polygon points="160,118 172,122 164,130"/><polygon points="156,84 166,80 163,93"/><polygon points="176,96 186,99 178,106"/><polygon points="132,62 140,58 141,68"/><polygon points="186,132 196,128 192,140"/><polygon points="164,140 172,146 162,150"/></g>
+     </svg></div>
+    <button class="slot" data-slot="A1:2">Begriff hier einsetzen</button>
+   </div>
+  </div>
+  <div class="row"><button class="btn" data-check="A1">Prüfen</button><span class="fb" id="fbA1"></span></div>
+ </div>
+
+ <div class="task" id="tA2">
+  <div class="q"><h3>A2 · Erkläre die Unterschiede</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Beschreibe jedes Bild in ganzen Sätzen. Achte auf: Wie viele Bruchstücke gibt es? Liegen die Bruchenden noch richtig aufeinander?</p>
+  <div class="panels" style="margin-top:12px">
+   <label class="panel"><b>Bild 1</b><textarea data-text="A2:0" placeholder="Bei Bild 1 …"></textarea></label>
+   <label class="panel"><b>Bild 2</b><textarea data-text="A2:1" placeholder="Bei Bild 2 …"></textarea></label>
+   <label class="panel"><b>Bild 3</b><textarea data-text="A2:2" placeholder="Bei Bild 3 …"></textarea></label>
+  </div>
+  <div class="row"><button class="btn" id="solA2btn" disabled>Musterlösung vergleichen</button><span class="hint" id="hA2">Schreibe zuerst zu jedem Bild mindestens zwei Sätze.</span></div>
+  <div class="sol" id="solA2">
+   <p><b>Bild 1 – glatter Bruch:</b> Der Knochen ist an einer Stelle durchgebrochen. Es gibt eine Bruchlinie und zwei Bruchstücke. Die Bruchenden liegen noch richtig aufeinander.</p>
+   <p><b>Bild 2 – Splitterbruch:</b> Zusätzlich zur Bruchlinie sind kleine Knochensplitter abgesprengt. Der Knochen liegt aber noch in seiner Richtung. Die Splitter können das Gewebe ringsum verletzen.</p>
+   <p><b>Bild 3 – Trümmerbruch:</b> Der Knochen ist in viele Stücke zerbrochen. Die Bruchenden sind gegeneinander verschoben und abgeknickt. Ein solcher Bruch muss meist operiert werden.</p>
+   <p><b>Der Unterschied:</b> Von Bild 1 nach Bild 3 werden es mehr Bruchstücke, und die Bruchenden verschieben sich. Je schwerer der Bruch, desto aufwendiger ist die Behandlung.</p>
+   <label class="check"><input type="checkbox" data-confirm="A2">Ich habe meine Antworten verglichen und, wenn nötig, verbessert.</label>
+  </div>
+ </div>
+
+ <div class="task" id="tA3">
+  <div class="q"><h3>A3 · Wie heilt ein Knochenbruch?</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Knochen sind lebende Organe mit Blutgefäßen. Bringe die Schritte der Heilung mit den Pfeilen in die richtige Reihenfolge.</p>
+  <ol class="order" id="ordA3"></ol>
+  <div class="row"><button class="btn" data-check="A3">Prüfen</button><span class="fb" id="fbA3"></span></div>
+ </div>
+
+ <div class="heft" data-merk="M1"></div>
+ <div class="heft" data-merk="M2"></div>
+</div></section>
+
+<section class="band station" id="station-b"><div class="wrap">
+ <div class="shead"><span class="tag">Station B</span><h2>Verletzungen an Gelenken</h2></div>
+ <p class="hint" style="max-width:70ch">Arbeitsblatt 10. Vergleiche jedes Bild mit dem gesunden Gelenk oben: Was ist anders? Die rote Färbung zeigt eine Schwellung oder einen Bluterguss.</p>
+
+ <div class="task" id="tB1">
+  <div class="q"><h3>B1 · Benenne die Abbildungen</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Tippe einen Begriff an und dann das passende Feld. Ein Begriff bleibt übrig.</p>
+  <div class="bank" data-bank="B1"></div>
+  <div class="panels">
+   <div class="panel"><div class="film"><span class="no">Bild 1 · Knie von vorne</span>
+    <svg viewBox="0 0 320 200" role="img" aria-label="Kniegelenk, Bild 1">
+     <rect x="70" y="14" width="180" height="172" rx="40" fill="#22405a" opacity=".8"/>
+     <path d="M118 -5 L202 -5 L206 60 Q240 70 238 92 Q236 104 214 104 Q196 104 188 94 L132 94 Q124 104 106 104 Q84 104 82 92 Q80 70 114 60Z" fill="url(#gBone)"/>
+     <path d="M92 124 L228 124 Q236 126 232 140 L206 150 L202 210 L118 210 L114 150 L88 140 Q84 126 92 124Z" fill="url(#gBone)"/>
+     <path d="M84 104 Q82 116 92 120 L148 120 Q134 112 132 106 Q110 104 84 104Z" fill="#a9d9f2"/>
+     <path d="M236 104 Q238 116 228 120 L172 120 Q186 112 188 106 Q210 104 236 104Z" fill="#a9d9f2"/>
+     <path d="M206 105 L201 112 L208 116 L203 121" stroke="#ff4d2e" stroke-width="3" fill="none"/>
+     <circle cx="204" cy="112" r="34" fill="url(#gSwell)"/>
+     <path d="M150 96 L170 124M170 96 L150 124" stroke="#e8a13a" stroke-width="6" stroke-linecap="round"/>
+    </svg></div><button class="slot" data-slot="B1:0">Begriff hier einsetzen</button></div>
+   <div class="panel"><div class="film"><span class="no">Bild 2</span>
+    <svg viewBox="0 0 320 200" role="img" aria-label="Gelenk, Bild 2"><use href="#soft"/><ellipse cx="166" cy="100" rx="96" ry="78" fill="url(#gSwell)"/><use href="#capsule"/>
+     <path d="M118 84 Q140 70 166 80 T214 67" stroke="#e8a13a" stroke-width="5" fill="none" stroke-dasharray="10 4" stroke-linecap="round"/>
+     <path d="M118 116 Q140 130 166 120 T214 133" stroke="#e8a13a" stroke-width="5" fill="none" stroke-dasharray="10 4" stroke-linecap="round"/>
+     <use href="#jHead"/><use href="#jSock"/></svg></div><button class="slot" data-slot="B1:1">Begriff hier einsetzen</button></div>
+   <div class="panel"><div class="film"><span class="no">Bild 3</span>
+    <svg viewBox="0 0 320 200" role="img" aria-label="Gelenk, Bild 3"><use href="#soft"/><ellipse cx="160" cy="120" rx="100" ry="80" fill="url(#gSwell)"/>
+     <path d="M110 64 A64 52 0 0 1 200 52" stroke="#d8c3a8" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/><path d="M226 112 A64 52 0 0 1 150 152" stroke="#d8c3a8" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+     <use href="#jSock"/>
+     <g transform="translate(-14,52) rotate(-12 160 100)"><use href="#jHead"/></g>
+     <path d="M192 133 L214 133" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/><path d="M118 150 L140 146" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/>
+     <path d="M196 68 L214 67" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/>
+    </svg></div><button class="slot" data-slot="B1:2">Begriff hier einsetzen</button></div>
+   <div class="panel"><div class="film"><span class="no">Bild 4</span>
+    <svg viewBox="0 0 320 200" role="img" aria-label="Gelenk, Bild 4"><use href="#soft"/><ellipse cx="170" cy="122" rx="70" ry="50" fill="url(#gSwell)"/><use href="#capsule"/><use href="#ligT"/>
+     <path d="M118 116 L158 123" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/><path d="M158 119 l6 2 -4 3 5 3" stroke="#e8a13a" stroke-width="2" fill="none"/>
+     <path d="M178 126.5 L214 133" stroke="#e8a13a" stroke-width="8" stroke-linecap="round"/><path d="M178 123 l-6 1 4 3 -5 3" stroke="#e8a13a" stroke-width="2" fill="none"/>
+     <use href="#jHead"/><use href="#jSock"/></svg></div><button class="slot" data-slot="B1:3">Begriff hier einsetzen</button></div>
+  </div>
+  <div class="row"><button class="btn" data-check="B1">Prüfen</button><span class="fb" id="fbB1"></span></div>
+ </div>
+
+ <div class="task" id="tB2">
+  <div class="q"><h3>B2 · Beschreibe jeweils kurz die Verletzung</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Was ist im Gelenk passiert? Welche Teile sind betroffen (Knochen, Band, Kapsel, Knorpel)? Wie merkt man die Verletzung?</p>
+  <div class="panels" style="margin-top:12px">
+   <label class="panel"><b>Bild 1</b><textarea data-text="B2:0"></textarea></label>
+   <label class="panel"><b>Bild 2</b><textarea data-text="B2:1"></textarea></label>
+   <label class="panel"><b>Bild 3</b><textarea data-text="B2:2"></textarea></label>
+   <label class="panel"><b>Bild 4</b><textarea data-text="B2:3"></textarea></label>
+  </div>
+  <div class="row"><button class="btn" id="solB2btn" disabled>Musterlösung vergleichen</button><span class="hint" id="hB2">Schreibe zuerst zu jedem Bild mindestens zwei Sätze.</span></div>
+  <div class="sol" id="solB2">
+   <p><b>Bild 1 – Meniskusriss:</b> Im Kniegelenk liegen zwei halbmondförmige Knorpelscheiben, die Menisken. Sie dämpfen Stöße zwischen Oberschenkel- und Schienbeinknochen. Bei einer Drehung im gebeugten Knie kann ein Meniskus einreißen. Das Knie schmerzt, schwillt an und kann blockieren.</p>
+   <p><b>Bild 2 – Verstauchung:</b> Beim Umknicken werden die Knochen kurz gegeneinander verschoben, springen aber sofort zurück. Gelenkkapsel und Bänder werden dabei überdehnt. Das Gelenk schwillt an und schmerzt, oft gibt es einen Bluterguss.</p>
+   <p><b>Bild 3 – Verrenkung (Luxation):</b> Der Gelenkkopf ist aus der Gelenkpfanne gesprungen und bleibt draußen. Gelenkkapsel und Bänder sind dabei gerissen. Das Gelenk steht schief, schmerzt stark und lässt sich nicht bewegen. Nur eine Ärztin oder ein Arzt darf es wieder einrenken.</p>
+   <p><b>Bild 4 – Bänderriss:</b> Ein Band, das die Knochen am Gelenk zusammenhält, ist durchgerissen. Die Knochen liegen noch richtig, aber das Gelenk ist instabil und „wackelt“. Typisch sind Schwellung und Bluterguss, z. B. am Sprunggelenk oder am Kreuzband im Knie.</p>
+   <label class="check"><input type="checkbox" data-confirm="B2">Ich habe meine Antworten verglichen und, wenn nötig, verbessert.</label>
+  </div>
+ </div>
+
+ <div class="task" id="tB3">
+  <div class="q"><h3>B3 · Welche Verletzung ist gemeint?</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Wähle zu jeder Aussage die passende Verletzung. Du siehst sofort, ob es stimmt.</p>
+  <div class="stm" id="stmB3"></div>
+  <p class="fb" id="fbB3"></p>
+ </div>
+
+ <div class="heft" data-merk="M3"></div>
+</div></section>
+
+<section class="band station" id="station-c"><div class="wrap">
+ <div class="shead"><span class="tag">Station C</span><h2>Erste Hilfe und Vorbeugung</h2></div>
+ <p class="hint" style="max-width:70ch">Bei Sportverletzungen an Gelenken und Muskeln hilft die PECH-Regel. Bei einem Knochenbruch oder einer Verrenkung gilt zusätzlich: nichts selbst einrenken!</p>
+ <div class="task" id="tC1">
+  <div class="q"><h3>C1 · Die PECH-Regel</h3><span class="done-badge">✓ erledigt</span></div>
+  <p class="hint">Ordne jedem Buchstaben die richtige Maßnahme zu. Ein Begriff bleibt übrig.</p>
+  <div class="bank" data-bank="C1"></div>
+  <div class="panels" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+   <div class="panel"><b style="font:700 40px 'Barlow Condensed';color:var(--acc)">P</b><button class="slot" data-slot="C1:0">Begriff hier einsetzen</button></div>
+   <div class="panel"><b style="font:700 40px 'Barlow Condensed';color:var(--acc)">E</b><button class="slot" data-slot="C1:1">Begriff hier einsetzen</button></div>
+   <div class="panel"><b style="font:700 40px 'Barlow Condensed';color:var(--acc)">C</b><button class="slot" data-slot="C1:2">Begriff hier einsetzen</button></div>
+   <div class="panel"><b style="font:700 40px 'Barlow Condensed';color:var(--acc)">H</b><button class="slot" data-slot="C1:3">Begriff hier einsetzen</button></div>
+  </div>
+  <div class="row"><button class="btn" data-check="C1">Prüfen</button><span class="fb" id="fbC1"></span></div>
+ </div>
+ <div class="task" id="tC2">
+  <div class="q"><h3>C2 · Richtig oder falsch?</h3><span class="done-badge">✓ erledigt</span></div>
+  <div class="stm" id="stmC2"></div>
+  <p class="fb" id="fbC2"></p>
+ </div>
+ <div class="heft" data-merk="M4"></div>
+</div></section>
+
+<style>
+.heft{margin-top:36px;max-width:820px}
+.paper{position:relative;background:#fffdf5;color:#1c2630;border-radius:6px;padding:20px 22px 18px 56px;box-shadow:0 1px 0 #e6dfc9,0 8px 24px rgba(0,0,0,.12);background-image:linear-gradient(#fffdf5 30px,transparent 30px),repeating-linear-gradient(transparent 0 31px,#c9dcef 31px 32px);background-size:100% 100%,100% 32px;line-height:32px}
+.paper::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#e88a8a}
+.paper h4{margin:0;font:700 22px/32px "Barlow Condensed";color:#b2381a}
+.paper p{margin:0}
+.paper .ck{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:16px;line-height:1.4}
+.paper .ck input{width:22px;height:22px;accent-color:#b2381a}
+.locked{border:2px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mute)}
+.locked b{color:var(--ink)}
+.end{display:grid;gap:14px;max-width:820px}
+.summary{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--card)}
+.summary li span:first-child{flex:1}.summary li span:last-child{flex:none;white-space:nowrap;font-weight:700}
+.ok-t{color:var(--ok)}.no-t{color:var(--mute)}
+</style>
+<section class="band station" id="abschluss"><div class="wrap end">
+ <h2>Abschluss</h2>
+ <ul class="summary" id="summary"></ul>
+ <div class="row"><button class="btn" id="copyAll">Antworten kopieren</button><button class="btn ghost" id="resetAll">Alles zurücksetzen</button><span class="fb" id="fbCopy"></span></div>
+ <div id="resetAsk" class="locked" hidden><b>Wirklich alles löschen?</b> Deine Texte und Ergebnisse auf diesem Gerät gehen verloren.
+  <div class="row"><button class="btn" id="resetYes">Ja, löschen</button><button class="btn ghost" id="resetNo">Abbrechen</button></div></div>
+ <p class="cap">Eigene Zeichnungen, Aufgaben nach GIDA „Bewegungsapparat – Knochen &amp; Gelenke“, Arbeitsblätter 9 und 10. Die Seite gibt keine medizinische Beratung.</p>
+</div></section>
+
+<script>
+{
+const KEY='bio7-verletzungen-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.place=S.place||{};S.text=S.text||{};S.done=S.done||{};S.heft=S.heft||{};S.ord=S.ord||null;S.pick=S.pick||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LABEL={
+ A1:{bank:['Trümmerbruch','Verstauchung','Glatter Bruch','Splitterbruch'],ans:['Glatter Bruch','Splitterbruch','Trümmerbruch']},
+ B1:{bank:['Verrenkung','Bänderriss','Knochenbruch','Meniskusriss','Verstauchung'],ans:['Meniskusriss','Verstauchung','Verrenkung','Bänderriss']},
+ C1:{bank:['Hochlagern','Wärme auflegen','Pause','Compression (Druckverband)','Eis (kühlen)'],ans:['Pause','Eis (kühlen)','Compression (Druckverband)','Hochlagern']}
+};
+const TASKS=[['A1','Brüche benennen'],['A2','Unterschiede erklären'],['A3','Knochenheilung ordnen'],['B1','Verletzungen benennen'],['B2','Verletzungen beschreiben'],['B3','Aussagen zuordnen'],['C1','PECH-Regel'],['C2','Richtig oder falsch']];
+const MERK={
+ M1:{need:['A1','A2'],t:'Knochenbruch (Fraktur)',p:'Bei einem Knochenbruch wird ein Knochen ganz oder teilweise durchtrennt. Beim glatten Bruch gibt es eine Bruchlinie, beim Splitterbruch lösen sich zusätzlich kleine Knochensplitter, beim Trümmerbruch zerbricht der Knochen in viele Stücke, und die Bruchenden sind oft verschoben. Ist auch die Haut verletzt, spricht man von einem offenen Bruch.'},
+ M2:{need:['A3'],t:'Heilung eines Knochenbruchs',p:'Knochen sind lebende Organe mit Blutgefäßen und können deshalb heilen. Im Bruchspalt bildet sich zuerst ein Bluterguss, daraus entsteht weiches Gewebe (Kallus), das nach und nach verknöchert. Damit der Knochen gerade zusammenwächst, wird er eingerichtet und ruhiggestellt, z. B. mit Gips, Schiene oder Platten und Schrauben.'},
+ M3:{need:['B1','B2','B3'],t:'Verletzungen an Gelenken',p:'Verstauchung: Gelenkkapsel und Bänder werden überdehnt, die Knochen springen in ihre Lage zurück. Verrenkung (Luxation): Der Gelenkkopf springt aus der Gelenkpfanne und bleibt draußen. Bänderriss: Ein Band reißt ganz oder teilweise, das Gelenk wird instabil. Meniskusriss: Eine Knorpelscheibe im Kniegelenk reißt, meist durch Verdrehen des gebeugten Knies.'},
+ M4:{need:['C1','C2'],t:'Erste Hilfe bei Sportverletzungen',p:'PECH-Regel: Pause – sofort aufhören. Eis – kühlen, aber nie Eis direkt auf die Haut. Compression – leichter Druckverband. Hochlagern – das verletzte Körperteil hoch legen. Bei Verdacht auf Knochenbruch oder Verrenkung: nichts einrenken, ruhigstellen und Hilfe holen (Notruf 112). Aufwärmen und Schutzausrüstung beugen Verletzungen vor.'}
+};
+const HEAL=['Bluterguss: Aus verletzten Blutgefäßen füllt Blut den Bruchspalt.','Weicher Kallus: Zellen aus der Knochenhaut bilden weiches Gewebe, das die Bruchenden verbindet.','Harter Kallus: Kalk wird eingelagert, das Gewebe verknöchert.','Umbau: Über Monate wird der Knochen wieder in seine ursprüngliche Form gebracht.'];
+const B3=[['Der Gelenkkopf bleibt außerhalb der Gelenkpfanne.',1],['Die Bänder werden überdehnt, die Knochen springen sofort in ihre Lage zurück.',0],['Eine Knorpelscheibe im Knie ist eingerissen.',3],['Das Gelenk wackelt, weil ein Band durchtrennt ist.',2],['Nach leichtem Umknicken ist der Knöchel geschwollen, gerissen ist nichts.',0],['Nach einer Drehung im gebeugten Knie blockiert das Knie plötzlich.',3],['Die Schulter ist sichtbar „ausgekugelt“.',1],['Beim Fußball reißt das Kreuzband im Knie.',2]];
+const B3O=['Verstauchung','Verrenkung','Bänderriss','Meniskusriss'];
+const C2=[['Eine ausgekugelte Schulter renkt man am besten sofort selbst wieder ein.',1],['Bei Verdacht auf einen Knochenbruch stellt man das Körperteil ruhig und holt Hilfe.',0],['Eis legt man direkt auf die Haut, dann kühlt es am besten.',1],['Einen Knochenbruch erkennt man immer an einem herausstehenden Knochen.',1],['Aufwärmen vor dem Sport senkt das Verletzungsrisiko.',0],['Ein verletztes Bein lagert man hoch, damit es weniger anschwillt.',0]];
+const RF=['Richtig','Falsch'];
+
+/* Tippen und Einsetzen */
+let sel=null;
+function renderLabel(id){
+ const L=LABEL[id],pl=S.place[id]||[];
+ const used=new Set(pl.filter(Boolean));
+ $(`[data-bank="${id}"]`).innerHTML=L.bank.filter(w=>!used.has(w)).map(w=>`<button class="chip${sel&&sel.id===id&&sel.w===w?' sel':''}" data-chip="${id}" data-w="${esc(w)}">${esc(w)}</button>`).join('')||'<span class="hint">Alle Begriffe sind verteilt.</span>';
+ $$(`[data-slot^="${id}:"]`).forEach(b=>{const i=+b.dataset.slot.split(':')[1],v=pl[i];b.textContent=v||'Begriff hier einsetzen';b.classList.toggle('filled',!!v);b.classList.remove('ok','bad');if(S.done[id]&&v)b.classList.add('ok')});
+}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-chip]');
+ if(c){const id=c.dataset.chip,w=c.dataset.w;sel=(sel&&sel.id===id&&sel.w===w)?null:{id,w};renderLabel(id);return}
+ const s=e.target.closest('[data-slot]');
+ if(s){const [id,i]=s.dataset.slot.split(':');if(S.done[id])return;const pl=S.place[id]=S.place[id]||[];
+  if(sel&&sel.id===id){pl[+i]=sel.w;sel=null}else if(pl[+i]){pl[+i]=null}
+  $('#fb'+id).textContent='';save();renderLabel(id);return}
+ const k=e.target.closest('[data-check]');if(k)check(k.dataset.check);
+});
+function check(id){
+ if(id==='A3')return checkOrder();
+ const L=LABEL[id],pl=S.place[id]||[],fb=$('#fb'+id);let n=0;
+ $$(`[data-slot^="${id}:"]`).forEach((b,i)=>{b.classList.remove('ok','bad');if(!pl[i])return;const r=pl[i]===L.ans[i];b.classList.add(r?'ok':'bad');if(r)n++});
+ if(pl.filter(Boolean).length<L.ans.length){fb.className='fb bad';fb.textContent='Fülle zuerst alle Felder aus.';return}
+ if(n===L.ans.length){fb.className='fb ok';fb.textContent='Alles richtig!';setDone(id)}
+ else{fb.className='fb bad';fb.textContent=`${n} von ${L.ans.length} richtig. Tippe rote Felder an, um sie zu leeren.`}
+}
+
+/* Reihenfolge */
+if(!S.ord)S.ord=[2,0,3,1];
+function renderOrder(){
+ $('#ordA3').innerHTML=S.ord.map((h,i)=>`<li data-i="${i}"><span>${esc(HEAL[h])}</span><button class="mv" data-mv="-1" aria-label="nach oben">↑</button><button class="mv" data-mv="1" aria-label="nach unten">↓</button></li>`).join('');
+ if(S.done.A3)$$('#ordA3 li').forEach(li=>li.classList.add('ok'));
+}
+$('#ordA3').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b||S.done.A3)return;const i=+b.closest('li').dataset.i,j=i+ +b.dataset.mv;if(j<0||j>3)return;[S.ord[i],S.ord[j]]=[S.ord[j],S.ord[i]];$('#fbA3').textContent='';save();renderOrder()});
+function checkOrder(){
+ let n=0;$$('#ordA3 li').forEach((li,i)=>{const r=S.ord[i]===i;li.classList.toggle('ok',r);li.classList.toggle('bad',!r);if(r)n++});
+ const fb=$('#fbA3');if(n===4){fb.className='fb ok';fb.textContent='Richtig! So heilt ein Knochen.';setDone('A3')}else{fb.className='fb bad';fb.textContent=`${n} von 4 Schritten stehen richtig.`}
+}
+
+/* Freitext */
+function textReady(id,n){return Array.from({length:n},(_,i)=>(S.text[id+':'+i]||'').trim()).every(t=>t.length>=40)}
+function updText(id,n){const ok=textReady(id,n);$('#sol'+id+'btn').disabled=!ok;$('#h'+id).textContent=ok?'Vergleiche jetzt mit der Musterlösung.':'Schreibe zuerst zu jedem Bild mindestens zwei Sätze.'}
+$$('textarea[data-text]').forEach(t=>{t.value=S.text[t.dataset.text]||'';t.addEventListener('input',()=>{S.text[t.dataset.text]=t.value;save();const id=t.dataset.text.split(':')[0];updText(id,id==='A2'?3:4)})});
+['A2','B2'].forEach(id=>{
+ $('#sol'+id+'btn').addEventListener('click',()=>{$('#sol'+id).classList.add('show');S.pick['sol'+id]=1;save()});
+ if(S.pick['sol'+id])$('#sol'+id).classList.add('show');
+ const cb=$(`[data-confirm="${id}"]`);cb.checked=!!S.done[id];cb.addEventListener('change',()=>{if(cb.checked)setDone(id);else{delete S.done[id];save();refresh()}});
+ updText(id,id==='A2'?3:4);
+});
+
+/* Auswahl-Aussagen */
+function renderStm(box,list,opts,key){
+ const a=S.pick[key]=S.pick[key]||{};
+ $(box).innerHTML=list.map(([q,r],i)=>{const v=a[i];const st=v==null?'':(v===r?'ok':'bad');return `<div class="${st}"><div>${esc(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt${v===j?' on':''}" data-k="${key}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`}).join('');
+ const n=list.filter(([q,r],i)=>a[i]===r).length,all=Object.keys(a).length===list.length,fb=$('#fb'+key);
+ if(n===list.length){fb.className='fb ok';fb.textContent='Alles richtig!';if(!S.done[key])setDone(key)}
+ else if(all){fb.className='fb bad';fb.textContent=`${n} von ${list.length} richtig. Ändere die rot umrandeten Antworten.`}else fb.textContent='';
+}
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const k=o.dataset.k;S.pick[k][+o.dataset.i]=+o.dataset.j;save();k==='B3'?renderStm('#stmB3',B3,B3O,'B3'):renderStm('#stmC2',C2,RF,'C2')});
+
+/* Merksätze */
+function renderMerk(){
+ $$('[data-merk]').forEach(h=>{const id=h.dataset.merk,M=MERK[id],open=M.need.every(t=>S.done[t]);
+  h.innerHTML=open?`<div class="paper"><h4>Merksatz: ${esc(M.t)}</h4><p>${esc(M.p)}</p><label class="ck"><input type="checkbox" data-heft="${id}"${S.heft[id]?' checked':''}>Ich habe den Merksatz sauber in mein Heft übertragen.</label></div>`
+  :`<div class="locked"><b>Merksatz gesperrt.</b> Er erscheint, wenn du ${M.need.join(' und ').replace(/ und (?=.* und )/g,', ')} erledigt hast.</div>`});
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-heft]');if(c){S.heft[c.dataset.heft]=c.checked;save();renderSummary()}});
+
+function setDone(id){S.done[id]=1;save();refresh()}
+function renderSummary(){
+ const n=TASKS.filter(([t])=>S.done[t]).length;
+ $('#progTxt').textContent=`${n} von ${TASKS.length} Aufgaben`;$('#progBar').style.width=(n/TASKS.length*100)+'%';
+ $('#summary').innerHTML=TASKS.map(([t,l])=>`<li><span>${t} · ${l}</span><span class="${S.done[t]?'ok-t':'no-t'}">${S.done[t]?'✓ erledigt':'offen'}</span></li>`).join('')+Object.entries(MERK).map(([id,M])=>`<li><span>Merksatz: ${esc(M.t)}</span><span class="${S.heft[id]?'ok-t':'no-t'}">${S.heft[id]?'✓ im Heft':'noch nicht'}</span></li>`).join('');
+}
+function refresh(){TASKS.forEach(([t])=>{const el=$('#t'+t);if(el)el.classList.toggle('done',!!S.done[t])});renderMerk();renderSummary()}
+
+/* Name, Kopieren, Zurücksetzen */
+const nm=$('#sname');nm.value=S.name||'';nm.addEventListener('input',()=>{S.name=nm.value;save()});
+$('#copyAll').addEventListener('click',async()=>{
+ const L=[`Knochenbrüche und Gelenkverletzungen – ${S.name||'ohne Namen'}`,''];
+ L.push('A1: '+(S.place.A1||[]).map((v,i)=>`Bild ${i+1}: ${v||'–'}`).join('; '));
+ [0,1,2].forEach(i=>L.push(`A2 Bild ${i+1}: ${S.text['A2:'+i]||'–'}`));
+ L.push('A3: '+(S.done.A3?'richtig geordnet':'offen'));
+ L.push('B1: '+(S.place.B1||[]).map((v,i)=>`Bild ${i+1}: ${v||'–'}`).join('; '));
+ [0,1,2,3].forEach(i=>L.push(`B2 Bild ${i+1}: ${S.text['B2:'+i]||'–'}`));
+ L.push('Erledigt: '+TASKS.filter(([t])=>S.done[t]).map(([t])=>t).join(', '));
+ const fb=$('#fbCopy');try{await navigator.clipboard.writeText(L.join('\n'));fb.className='fb ok';fb.textContent='Kopiert – jetzt z. B. in Teams einfügen.'}catch(e){fb.className='fb bad';fb.textContent='Kopieren war hier nicht möglich.'}
+});
+$('#resetAll').addEventListener('click',()=>{$('#resetAsk').hidden=false});
+$('#resetNo').addEventListener('click',()=>{$('#resetAsk').hidden=true});
+$('#resetYes').addEventListener('click',()=>{S={place:{},text:{},done:{},heft:{},ord:[2,0,3,1],pick:{}};save();
+ $$('textarea[data-text]').forEach(t=>t.value='');nm.value='';$$('.sol').forEach(s=>s.classList.remove('show'));$$('.fb').forEach(f=>f.textContent='');
+ $$('[data-confirm]').forEach(c=>c.checked=false);$('#resetAsk').hidden=true;init()});
+
+function init(){['A1','B1','C1'].forEach(renderLabel);renderOrder();renderStm('#stmB3',B3,B3O,'B3');renderStm('#stmC2',C2,RF,'C2');updText('A2',3);updText('B2',4);refresh()}
+init();
+}
+</script>
+</body>
+</html>
