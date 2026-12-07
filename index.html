@@ -11,8 +11,8 @@
    IDEA: der Röntgen-Leuchtkasten: jede Abbildung ist ein Röntgenfilm
    PICTURE: eigene Röntgen-Zeichnungen der Brüche und Gelenke, groß und beschriftbar
    COLOUR and TYPE: Filmschwarz, Knochenweiß, Signalorange für die Verletzung; Barlow Condensed + Atkinson Hyperlegible
-   LAYOUT: Stationen untereinander, Aufgaben direkt an den Bildern, Merksatz als Heftseite am Ende jeder Station */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1317);--ink:light-dark(#14202a,#e7edf1);--mute:light-dark(#52606b,#9aa8b2);--line:light-dark(#d6dde2,#27323a);--card:light-dark(#f5f7f8,#151c21);--film:#0c1821;--bone:#e2f1fb;--acc:light-dark(#d4441c,#ff7a4d);--ok:light-dark(#1d7447,#5fd39a);--bad:light-dark(#bf3427,#ff8b7c);--okbg:light-dark(#e3f4ea,#163223);--badbg:light-dark(#fbe6e3,#3a1c18)}
+   LAYOUT: Stationen untereinander, Aufgaben direkt an den Bildern, Merksatz als Heftseite am Ende jeder Station, wird unten aufs Arbeitsblatt geschrieben */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1317);--ink:light-dark(#14202a,#e7edf1);--mute:light-dark(#52606b,#9aa8b2);--line:light-dark(#d6dde2,#27323a);--card:light-dark(#f5f7f8,#151c21);--film:#0c1821;--bone:#e2f1fb;--acc:light-dark(#d4441c,#ff7a4d);--ok:light-dark(#1d7447,#5fd39a);--bad:light-dark(#bf3427,#ff8b7c);--okbg:light-dark(#e3f4ea,#163223);--badbg:light-dark(#fbe6e3,#3a1c18);--sa:light-dark(#1d6fb8,#5aa9ec);--sb:light-dark(#12806a,#4cc7a8);--sc:light-dark(#c8321f,#ff7a66)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -85,11 +85,11 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
  </div>
  <div class="t">
    <h1>Knochenbrüche und Gelenkverletzungen</h1>
-   <p>Biologie Klasse 7 · Bewegungsapparat · Bearbeite die Stationen A bis C. Nach jeder Station erscheint ein Merksatz für dein Heft.</p>
+   <p>Biologie Klasse 7 · Bewegungsapparat · Für jede Farbe gilt: erst den Teil im Infoblatt lesen, dann die Station hier üben, dann das Arbeitsblatt ausfüllen und die Merksätze unten auf das Arbeitsblatt schreiben.</p>
  </div>
 </header>
 <div class="top">
- <nav class="nav scroll" aria-label="Stationen"><a href="#ziele">Ziele</a><a href="#station-a">A Knochenbrüche</a><a href="#station-b">B Gelenke</a><a href="#station-c">C Erste Hilfe</a><a href="#abschluss">Abschluss</a></nav>
+ <nav class="nav scroll" aria-label="Stationen"><a href="#ziele">Ziele</a><a href="#station-a" style="border-color:var(--sa);color:var(--sa)">A Knochenbrüche</a><a href="#station-b" style="border-color:var(--sb);color:var(--sb)">B Gelenke</a><a href="#station-c" style="border-color:var(--sc);color:var(--sc)">C Erste Hilfe</a><a href="#abschluss">Abschluss</a></nav>
  <div class="prog"><span id="progTxt">0 von 7 Aufgaben</span><div class="meter" aria-hidden="true"><i id="progBar"></i></div></div>
 </div>
 
@@ -144,9 +144,15 @@ details.lk summary{cursor:pointer;color:var(--ink);font-weight:700}
 </div></section>
 
 <style>
-.station{border-top:1px solid var(--line)}
+.station{border-top:8px solid var(--st)}#station-a{--st:var(--sa)}#station-b{--st:var(--sb)}#station-c{--st:var(--sc)}#abschluss{--st:var(--line)}
+.flow{list-style:none;padding:0;margin:16px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.flow li{border:2px solid var(--st);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}
+.flow li b{display:block;font:700 19px "Barlow Condensed",sans-serif;color:var(--st)}
+.flow li.now{background:color-mix(in srgb,var(--st) 12%,transparent)}
+.flow label{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:700}
+.flow input{width:22px;height:22px;accent-color:var(--st)}
 .shead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:6px}
-.tag{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:#fff;background:var(--acc);border-radius:8px;padding:2px 10px}
+.tag{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:#fff;background:var(--st);border-radius:8px;padding:2px 10px}
 .task{margin-top:30px;padding-top:4px}
 .task .q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .task .q h3{font-size:22px}
@@ -189,7 +195,12 @@ textarea{width:100%;min-height:110px;font-size:16px;line-height:1.5;padding:10px
 
 <section class="band station" id="station-a"><div class="wrap">
  <div class="shead"><span class="tag">Station A</span><h2>Knochenbrüche</h2></div>
- <p class="hint" style="max-width:70ch">Arbeitsblatt 9. Die drei Röntgenbilder zeigen einen Unterarmknochen von der Seite. Die Haut ist bei allen drei Brüchen unverletzt.</p>
+ <ol class="flow">
+  <li><b>1 · Lesen</b>Infoblatt Teil A (blau), Abschnitte 1 bis 3<label><input type="checkbox" data-read="A">gelesen</label></li>
+  <li class="now"><b>2 · Üben</b>Aufgaben A1 bis A3 hier auf der Lernseite</li>
+  <li><b>3 · Sichern</b>Arbeitsblatt 9 ausfüllen und die 2 Merksätze unten auf das Arbeitsblatt schreiben</li>
+ </ol>
+ <p class="hint" style="max-width:70ch">Die Aufgaben A1 und A2 gehören zu Arbeitsblatt 9. Die drei Röntgenbilder zeigen einen Unterarmknochen von der Seite. Die Haut ist bei allen drei Brüchen unverletzt.</p>
 
  <div class="task" id="tA1">
   <div class="q"><h3>A1 · Benenne die Brüche</h3><span class="done-badge">✓ erledigt</span></div>
@@ -253,7 +264,12 @@ textarea{width:100%;min-height:110px;font-size:16px;line-height:1.5;padding:10px
 
 <section class="band station" id="station-b"><div class="wrap">
  <div class="shead"><span class="tag">Station B</span><h2>Verletzungen an Gelenken</h2></div>
- <p class="hint" style="max-width:70ch">Arbeitsblatt 10. Vergleiche jedes Bild mit dem gesunden Gelenk oben: Was ist anders? Die rote Färbung zeigt eine Schwellung oder einen Bluterguss.</p>
+ <ol class="flow">
+  <li><b>1 · Lesen</b>Infoblatt Teil B (grün), Abschnitte 4 und 5<label><input type="checkbox" data-read="B">gelesen</label></li>
+  <li class="now"><b>2 · Üben</b>Aufgaben B1 bis B3 hier auf der Lernseite</li>
+  <li><b>3 · Sichern</b>Arbeitsblatt 10 ausfüllen und den Merksatz unten auf das Arbeitsblatt schreiben</li>
+ </ol>
+ <p class="hint" style="max-width:70ch">Die Aufgaben B1 und B2 gehören zu Arbeitsblatt 10. Vergleiche jedes Bild mit dem gesunden Gelenk oben: Was ist anders? Die rote Färbung zeigt eine Schwellung oder einen Bluterguss.</p>
 
  <div class="task" id="tB1">
   <div class="q"><h3>B1 · Benenne die Abbildungen</h3><span class="done-badge">✓ erledigt</span></div>
@@ -320,10 +336,16 @@ textarea{width:100%;min-height:110px;font-size:16px;line-height:1.5;padding:10px
  </div>
 
  <div class="heft" data-merk="M3"></div>
+
 </div></section>
 
 <section class="band station" id="station-c"><div class="wrap">
  <div class="shead"><span class="tag">Station C</span><h2>Erste Hilfe und Vorbeugung</h2></div>
+ <ol class="flow">
+  <li><b>1 · Lesen</b>Infoblatt Teil C (rot), Abschnitte 6 und 7<label><input type="checkbox" data-read="C">gelesen</label></li>
+  <li class="now"><b>2 · Üben</b>Aufgaben C1 und C2 hier auf der Lernseite</li>
+  <li><b>3 · Sichern</b>Den Merksatz ebenfalls unten auf Arbeitsblatt 10 schreiben</li>
+ </ol>
  <p class="hint" style="max-width:70ch">Bei Sportverletzungen an Gelenken und Muskeln hilft die PECH-Regel. Bei einem Knochenbruch oder einer Verrenkung gilt zusätzlich: nichts selbst einrenken!</p>
  <div class="task" id="tC1">
   <div class="q"><h3>C1 · Die PECH-Regel</h3><span class="done-badge">✓ erledigt</span></div>
@@ -346,13 +368,24 @@ textarea{width:100%;min-height:110px;font-size:16px;line-height:1.5;padding:10px
 </div></section>
 
 <style>
-.heft{margin-top:36px;max-width:820px}
+.heft{margin-top:36px;max-width:820px}.heft[data-merk^="AB"]{max-width:none}
 .paper{position:relative;background:#fffdf5;color:#1c2630;border-radius:6px;padding:20px 22px 18px 56px;box-shadow:0 1px 0 #e6dfc9,0 8px 24px rgba(0,0,0,.12);background-image:linear-gradient(#fffdf5 30px,transparent 30px),repeating-linear-gradient(transparent 0 31px,#c9dcef 31px 32px);background-size:100% 100%,100% 32px;line-height:32px}
 .paper::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#e88a8a}
 .paper h4{margin:0;font:700 22px/32px "Barlow Condensed";color:#b2381a}
 .paper p{margin:0}
 .paper .ck{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:16px;line-height:1.4}
 .paper .ck input{width:22px;height:22px;accent-color:#b2381a}
+.abm{border:2px solid var(--st);border-radius:14px;padding:16px;background:color-mix(in srgb,var(--st) 6%,transparent)}
+.abm>h4{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--st)}
+.abm .hint{margin:4px 0 12px}
+.abgrid{display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+@media(max-width:700px){.abgrid{grid-template-columns:minmax(0,1fr)}}
+.abcell .thumb{position:relative;background:var(--film);border-radius:10px;overflow:hidden}
+.abcell .thumb svg{display:block;width:100%;height:auto}
+.nbox{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff;color:#14202a;border:2px solid #14202a;border-radius:8px;padding:2px 14px;font:700 17px/1.3 "Atkinson Hyperlegible",sans-serif;white-space:nowrap}
+.lines{margin-top:6px;background:#fffdf5;color:#1c2630;border-radius:6px;padding:0 10px;line-height:30px;font-size:16px;background-image:repeating-linear-gradient(transparent 0 29px,#8fa3b5 29px 30px)}
+.abm .ck{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700}
+.abm .ck input{width:22px;height:22px;accent-color:var(--st)}
 .locked{border:2px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mute)}
 .locked b{color:var(--ink)}
 .end{display:grid;gap:14px;max-width:820px}
@@ -386,10 +419,10 @@ const LABEL={
 };
 const TASKS=[['A1','Brüche benennen'],['A2','Unterschiede erklären'],['A3','Knochenheilung ordnen'],['B1','Verletzungen benennen'],['B2','Verletzungen beschreiben'],['B3','Aussagen zuordnen'],['C1','PECH-Regel'],['C2','Richtig oder falsch']];
 const MERK={
- M1:{need:['A1','A2'],t:'Knochenbruch (Fraktur)',p:'Bei einem Knochenbruch wird ein Knochen ganz oder teilweise durchtrennt. Beim glatten Bruch gibt es eine Bruchlinie, beim Splitterbruch lösen sich zusätzlich kleine Knochensplitter, beim Trümmerbruch zerbricht der Knochen in viele Stücke, und die Bruchenden sind oft verschoben. Ist auch die Haut verletzt, spricht man von einem offenen Bruch.'},
- M2:{need:['A3'],t:'Heilung eines Knochenbruchs',p:'Knochen sind lebende Organe mit Blutgefäßen und können deshalb heilen. Im Bruchspalt bildet sich zuerst ein Bluterguss, daraus entsteht weiches Gewebe (Kallus), das nach und nach verknöchert. Damit der Knochen gerade zusammenwächst, wird er eingerichtet und ruhiggestellt, z. B. mit Gips, Schiene oder Platten und Schrauben.'},
- M3:{need:['B1','B2','B3'],t:'Verletzungen an Gelenken',p:'Verstauchung: Gelenkkapsel und Bänder werden überdehnt, die Knochen springen in ihre Lage zurück. Verrenkung (Luxation): Der Gelenkkopf springt aus der Gelenkpfanne und bleibt draußen. Bänderriss: Ein Band reißt ganz oder teilweise, das Gelenk wird instabil. Meniskusriss: Eine Knorpelscheibe im Kniegelenk reißt, meist durch Verdrehen des gebeugten Knies.'},
- M4:{need:['C1','C2'],t:'Erste Hilfe bei Sportverletzungen',p:'PECH-Regel: Pause – sofort aufhören. Eis – kühlen, aber nie Eis direkt auf die Haut. Compression – leichter Druckverband. Hochlagern – das verletzte Körperteil hoch legen. Bei Verdacht auf Knochenbruch oder Verrenkung: nichts einrenken, ruhigstellen und Hilfe holen (Notruf 112). Aufwärmen und Schutzausrüstung beugen Verletzungen vor.'}
+ M1:{need:['A1','A2'],ab:'9',t:'Knochenbruch (Fraktur)',p:'Bei einem Knochenbruch wird ein Knochen ganz oder teilweise durchtrennt. Beim glatten Bruch gibt es eine Bruchlinie, beim Splitterbruch lösen sich zusätzlich kleine Knochensplitter, beim Trümmerbruch zerbricht der Knochen in viele Stücke, und die Bruchenden sind oft verschoben. Ist auch die Haut verletzt, spricht man von einem offenen Bruch.'},
+ M2:{need:['A3'],ab:'9',t:'Heilung eines Knochenbruchs',p:'Knochen sind lebende Organe mit Blutgefäßen und können deshalb heilen. Im Bruchspalt bildet sich zuerst ein Bluterguss, daraus entsteht weiches Gewebe (Kallus), das nach und nach verknöchert. Damit der Knochen gerade zusammenwächst, wird er eingerichtet und ruhiggestellt, z. B. mit Gips, Schiene oder Platten und Schrauben.'},
+ M3:{need:['B1','B2','B3'],ab:'10',t:'Verletzungen an Gelenken',p:'Verstauchung: Gelenkkapsel und Bänder werden überdehnt, die Knochen springen in ihre Lage zurück. Verrenkung (Luxation): Der Gelenkkopf springt aus der Gelenkpfanne und bleibt draußen. Bänderriss: Ein Band reißt ganz oder teilweise, das Gelenk wird instabil. Meniskusriss: Eine Knorpelscheibe im Kniegelenk reißt, meist durch Verdrehen des gebeugten Knies.'},
+ M4:{need:['C1','C2'],ab:'10',t:'Erste Hilfe bei Sportverletzungen',p:'PECH-Regel: Pause – sofort aufhören. Eis – kühlen, aber nie Eis direkt auf die Haut. Compression – leichter Druckverband. Hochlagern – das verletzte Körperteil hoch legen. Bei Verdacht auf Knochenbruch oder Verrenkung: nichts einrenken, ruhigstellen und Hilfe holen (Notruf 112). Aufwärmen und Schutzausrüstung beugen Verletzungen vor.'}
 };
 const HEAL=['Bluterguss: Aus verletzten Blutgefäßen füllt Blut den Bruchspalt.','Weicher Kallus: Zellen aus der Knochenhaut bilden weiches Gewebe, das die Bruchenden verbindet.','Harter Kallus: Kalk wird eingelagert, das Gewebe verknöchert.','Umbau: Über Monate wird der Knochen wieder in seine ursprüngliche Form gebracht.'];
 const B3=[['Der Gelenkkopf bleibt außerhalb der Gelenkpfanne.',1],['Die Bänder werden überdehnt, die Knochen springen sofort in ihre Lage zurück.',0],['Eine Knorpelscheibe im Knie ist eingerissen.',3],['Das Gelenk wackelt, weil ein Band durchtrennt ist.',2],['Nach leichtem Umknicken ist der Knöchel geschwollen, gerissen ist nichts.',0],['Nach einer Drehung im gebeugten Knie blockiert das Knie plötzlich.',3],['Die Schulter ist sichtbar „ausgekugelt“.',1],['Beim Fußball reißt das Kreuzband im Knie.',2]];
@@ -459,7 +492,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)ret
 /* Merksätze */
 function renderMerk(){
  $$('[data-merk]').forEach(h=>{const id=h.dataset.merk,M=MERK[id],open=M.need.every(t=>S.done[t]);
-  h.innerHTML=open?`<div class="paper"><h4>Merksatz: ${esc(M.t)}</h4><p>${esc(M.p)}</p><label class="ck"><input type="checkbox" data-heft="${id}"${S.heft[id]?' checked':''}>Ich habe den Merksatz sauber in mein Heft übertragen.</label></div>`
+  h.innerHTML=open?`<div class="paper"><h4>Merksatz für Arbeitsblatt ${M.ab}: ${esc(M.t)}</h4><p>${esc(M.p)}</p><label class="ck"><input type="checkbox" data-heft="${id}"${S.heft[id]?' checked':''}>Ich habe den Merksatz sauber unten auf Arbeitsblatt ${M.ab} geschrieben.</label></div>`
   :`<div class="locked"><b>Merksatz gesperrt.</b> Er erscheint, wenn du ${M.need.join(' und ').replace(/ und (?=.* und )/g,', ')} erledigt hast.</div>`});
 }
 document.addEventListener('change',e=>{const c=e.target.closest('[data-heft]');if(c){S.heft[c.dataset.heft]=c.checked;save();renderSummary()}});
@@ -468,11 +501,12 @@ function setDone(id){S.done[id]=1;save();refresh()}
 function renderSummary(){
  const n=TASKS.filter(([t])=>S.done[t]).length;
  $('#progTxt').textContent=`${n} von ${TASKS.length} Aufgaben`;$('#progBar').style.width=(n/TASKS.length*100)+'%';
- $('#summary').innerHTML=TASKS.map(([t,l])=>`<li><span>${t} · ${l}</span><span class="${S.done[t]?'ok-t':'no-t'}">${S.done[t]?'✓ erledigt':'offen'}</span></li>`).join('')+Object.entries(MERK).map(([id,M])=>`<li><span>Merksatz: ${esc(M.t)}</span><span class="${S.heft[id]?'ok-t':'no-t'}">${S.heft[id]?'✓ im Heft':'noch nicht'}</span></li>`).join('');
+ $('#summary').innerHTML=TASKS.map(([t,l])=>`<li><span>${t} · ${l}</span><span class="${S.done[t]?'ok-t':'no-t'}">${S.done[t]?'✓ erledigt':'offen'}</span></li>`).join('')+Object.entries(MERK).map(([id,M])=>`<li><span>Merksatz AB ${M.ab}: ${esc(M.t)}</span><span class="${S.heft[id]?'ok-t':'no-t'}">${S.heft[id]?'✓ aufgeschrieben':'noch nicht'}</span></li>`).join('');
 }
 function refresh(){TASKS.forEach(([t])=>{const el=$('#t'+t);if(el)el.classList.toggle('done',!!S.done[t])});renderMerk();renderSummary()}
 
 /* Name, Kopieren, Zurücksetzen */
+S.read=S.read||{};$$('[data-read]').forEach(c=>{c.checked=!!S.read[c.dataset.read];c.addEventListener('change',()=>{S.read[c.dataset.read]=c.checked;save()})});
 const nm=$('#sname');nm.value=S.name||'';nm.addEventListener('input',()=>{S.name=nm.value;save()});
 $('#copyAll').addEventListener('click',async()=>{
  const L=[`Knochenbrüche und Gelenkverletzungen – ${S.name||'ohne Namen'}`,''];
@@ -486,7 +520,7 @@ $('#copyAll').addEventListener('click',async()=>{
 });
 $('#resetAll').addEventListener('click',()=>{$('#resetAsk').hidden=false});
 $('#resetNo').addEventListener('click',()=>{$('#resetAsk').hidden=true});
-$('#resetYes').addEventListener('click',()=>{S={place:{},text:{},done:{},heft:{},ord:[2,0,3,1],pick:{}};save();
+$('#resetYes').addEventListener('click',()=>{S={place:{},text:{},done:{},heft:{},ord:[2,0,3,1],pick:{},read:{}};save();$$('[data-read]').forEach(c=>c.checked=false);
  $$('textarea[data-text]').forEach(t=>t.value='');nm.value='';$$('.sol').forEach(s=>s.classList.remove('show'));$$('.fb').forEach(f=>f.textContent='');
  $$('[data-confirm]').forEach(c=>c.checked=false);$('#resetAsk').hidden=true;init()});
 
